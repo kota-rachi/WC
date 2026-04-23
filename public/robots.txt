@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /privacy
+Disallow: /terms
+
+Sitemap: https://wc2026-guide.jp/sitemap.xml

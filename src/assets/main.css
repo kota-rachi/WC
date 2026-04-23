@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== App Theme Tokens ===== */
+:root {
+  --wc-bg: #efefef;
+  --wc-surface: #ffffff;
+  --wc-border: #dde0e6;
+  --wc-text: #1f2937;
+  --wc-muted: #6b7280;
+  --wc-accent: #7fbfff;
+  --wc-accent-soft: rgba(127, 191, 255, 0.14);
+
+  /* Back-compat for existing components */
+  --wc-claret: #e4e8ef;
+  --wc-claret-dark: var(--wc-bg);
+  --wc-claret-deep: var(--wc-surface);
+  --wc-claret-mid: var(--wc-border);
+  --wc-sky: var(--wc-accent);
+  --wc-sky-dark: #5aadef;
+  --wc-sky-bright: #a8d4ff;
+  --wc-white: var(--wc-text);
+  --wc-text-muted: rgba(31, 41, 55, 0.6);
+}
+
+/* ===== Global Keyframes ===== */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmerSlide {
+  0%   { left: -70%; }
+  100% { left: 160%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(127, 191, 255, 0.5); }
+  50%       { box-shadow: 0 0 0 10px rgba(127, 191, 255, 0); }
+}
+
+@keyframes popBounce {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.45); }
+  65%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 1; transform: scaleY(1.15); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes growBar {
+  from { width: 0; }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes numberPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #efefef;
+    @apply text-slate-800 font-sans leading-relaxed;
+    margin: 0;
+    padding: 0;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+
+  a {
+    @apply text-slate-800 no-underline transition-colors duration-200;
+  }
+
+  a:hover {
+    @apply text-slate-900;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-slate-900;
+  }
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200/60;
+  }
+
+  /* ===== btn-squareshot (Squareshot style) ===== */
+  .btn-squareshot {
+    --btn-bg: #fee6e3;
+    --btn-bg-pressed: #ffdeda;
+    --btn-text: #111;
+    --btn-border: #111;
+    --btn-shadow: #111;
+    --btn-height: 48px;
+    --btn-radius: 8px;
+    --btn-pad-x: 25px;
+    --btn-font-size: 16px;
+    --btn-line-height: 24px;
+
+    align-items: center;
+    background-color: var(--btn-bg);
+    border: 2px solid var(--btn-border);
+    border-radius: var(--btn-radius);
+    box-sizing: border-box;
+    color: var(--btn-text);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: var(--btn-font-size);
+    font-weight: 700;
+    height: var(--btn-height);
+    justify-content: center;
+    line-height: var(--btn-line-height);
+    max-width: 100%;
+    padding: 0 var(--btn-pad-x);
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: transform 0.15s ease-out, background-color 0.2s;
+  }
+
+  /* Shimmer overlay */
+  .btn-squareshot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-squareshot:hover::before {
+    opacity: 1;
+    animation: shimmerSlide 0.65s ease-out forwards;
+  }
+
+  /* Shadow pseudo-element */
+  .btn-squareshot::after {
+    background-color: var(--btn-shadow);
+    border-radius: var(--btn-radius);
+    content: '';
+    display: block;
+    height: var(--btn-height);
+    left: 0;
+    width: 100%;
+    position: absolute;
+    top: -2px;
+    transform: translate(8px, 8px);
+    transition: transform 0.2s ease-out;
+    z-index: -1;
+  }
+
+  .btn-squareshot:hover::after {
+    transform: translate(0, 0);
+  }
+
+  .btn-squareshot:active {
+    background-color: var(--btn-bg-pressed);
+    transform: scale(0.98);
+    outline: 0;
+  }
+
+  .btn-squareshot:hover {
+    outline: 0;
+  }
+
+  .btn-squareshot:disabled,
+  .btn-squareshot[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .btn-squareshot--sm {
+    --btn-height: 40px;
+    --btn-pad-x: 18px;
+    --btn-font-size: 14px;
+    --btn-line-height: 20px;
+  }
+
+  .btn-squareshot--lg {
+    --btn-height: 56px;
+    --btn-pad-x: 52px;
+    --btn-font-size: 18px;
+    --btn-line-height: 28px;
+  }
+
+  .btn-squareshot--xs {
+    --btn-height: 32px;
+    --btn-pad-x: 12px;
+    --btn-font-size: 13px;
+    --btn-line-height: 18px;
+  }
+
+  .btn-squareshot--full {
+    width: 100%;
+  }
+
+  .btn-squareshot--square {
+    width: var(--btn-height);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  @media (min-width: 768px) {
+    .btn-squareshot {
+      --btn-pad-x: 40px;
+    }
+    .btn-squareshot--sm {
+      --btn-pad-x: 24px;
+    }
+  }
+
+  /* ===== Ghost button ===== */
+  .ui-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold;
+    @apply transition duration-200 ease-out;
+  }
+
+  .ui-button-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600;
+    @apply shadow-sm hover:shadow-md;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+
+  .ui-button-primary:hover {
+    transform: translateY(-1px);
+  }
+
+  .ui-button-ghost {
+    @apply bg-transparent text-slate-700 hover:bg-slate-100;
+  }
+
+  /* ===== Scroll-reveal utility ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

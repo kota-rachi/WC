@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- 静的ページ -->
+  <url>
+    <loc>https://wc2026-guide.jp/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://wc2026-guide.jp/lineup</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- チームページ（48チーム） -->
+  <!-- CONCACAF -->
+  <url><loc>https://wc2026-guide.jp/teams/usa</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/can</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/mex</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/pan</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/hai</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/cur</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- AFC -->
+  <url><loc>https://wc2026-guide.jp/teams/jpn</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/aus</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/kor</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/jor</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/irn</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/uzb</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/qat</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/ksa</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/irq</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- CAF -->
+  <url><loc>https://wc2026-guide.jp/teams/mar</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/tun</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/egy</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/alg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/cpv</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/civ</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/gha</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/sen</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/rsa</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/cod</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- CONMEBOL -->
+  <url><loc>https://wc2026-guide.jp/teams/arg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/ecu</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/col</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/uru</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/bra</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/par</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- OFC -->
+  <url><loc>https://wc2026-guide.jp/teams/nzl</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- UEFA -->
+  <url><loc>https://wc2026-guide.jp/teams/eng</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/fra</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/cro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/por</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/nor</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/ger</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/ned</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/aut</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/bel</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/sco</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/esp</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/sui</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/bih</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/swe</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/tur</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wc2026-guide.jp/teams/cze</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+</urlset>
