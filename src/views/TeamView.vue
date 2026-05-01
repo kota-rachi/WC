@@ -48,12 +48,12 @@ useSeo({
     team.value
       ? `${team.value.name} | W杯2026 試合日程・グループ${team.value.group}`
       : 'チーム情報 | W杯2026 観戦ガイド',
-  ).value,
+  ),
   description: computed(() =>
     team.value
       ? `${team.value.name}のW杯2026 全試合日程・グループステージ情報。グループ${team.value.group}の対戦相手・会場・時刻を日本語で確認。`
       : 'チーム情報',
-  ).value,
+  ),
   jsonLd: computed(() =>
     team.value
       ? [
@@ -64,7 +64,7 @@ useSeo({
           ]),
         ]
       : [],
-  ).value,
+  ),
 })
 </script>
 
@@ -486,5 +486,36 @@ useSeo({
   font-size: 0.85rem;
   color: rgba(0,0,0,0.55);
   line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .team-hero {
+    padding: 28px 14px 32px;
+  }
+  .section {
+    padding: 32px 14px;
+  }
+  .team-name-large {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+  .team-flag-large-img {
+    width: 44px;
+    height: 30px;
+  }
+  .match-teams {
+    grid-template-columns: 1fr 48px 1fr;
+    gap: 6px;
+  }
+  .flag-img {
+    width: 20px;
+    height: 14px;
+  }
+  .name {
+    font-size: 0.875rem;
+  }
+  .group-team-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
 }
 </style>

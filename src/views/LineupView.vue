@@ -425,6 +425,7 @@ async function downloadLineupImage() {
 @media (max-width: 900px) {
   .builder-layout {
     grid-template-columns: 1fr;
+    padding: 20px 14px 40px;
   }
 }
 

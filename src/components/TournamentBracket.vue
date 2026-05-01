@@ -28,8 +28,6 @@ interface TournamentMatch {
 
 // ===== Constants =====
 const ROUND_LABELS = ['ROUND OF 32', 'ROUND OF 16', 'QUARTER-FINALS', 'SEMI-FINALS', 'FINAL']
-// Round 0 = 32 matches, Round 1 = 16, Round 2 = 8, Round 3 = 4, Round 4 = 2 (final)
-const ROUND_COUNTS = [16, 8, 4, 2, 1]
 
 const EMPTY_TEAM: TournamentTeam = { id: null, name: '未定', flag: '' }
 
@@ -390,9 +388,16 @@ onBeforeUnmount(() => {
   overflow-y: hidden;
   cursor: grab;
   padding-bottom: 16px;
-  /* hide scrollbar on webkit */
+  /* タッチデバイスで横スクロールを有効にする */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   scrollbar-width: thin;
   scrollbar-color: rgba(127,191,255,0.4) transparent;
+}
+
+@media (hover: none) {
+  /* タッチデバイスではマウス用 cursor を外す */
+  .bracket-scroll { cursor: auto; }
 }
 .bracket-scroll::-webkit-scrollbar { height: 6px; }
 .bracket-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -580,59 +585,46 @@ onBeforeUnmount(() => {
 }
 
 /* ===== Connector lines ===== */
-/*
-  The connector sits to the right of the match card.
-  It draws: a horizontal line right from center-of-card,
-  then a vertical line connecting two cards going to the next round.
-  We use a simple CSS border approach.
-*/
 .connector {
   flex-shrink: 0;
   position: relative;
 }
 
-/* Connector height = slot height so it spans exactly from one card center to the next */
 .connector--r0 { width: 24px; height: 88px; }
 .connector--r1 { width: 24px; height: 176px; }
 .connector--r2 { width: 24px; height: 352px; }
 .connector--r3 { width: 24px; height: 704px; }
 
 /*
-  Even-indexed match (top of pair): only the bottom-half connector is correct
-  (card center → down to junction). Suppress the top half.
-  Odd-indexed match (bottom of pair): only the top-half connector is correct
-  (junction → down to card center). Suppress the bottom half.
+  Even (top of pair): L-shape — vertical from card center (y=50%) down to
+  junction (y=100%), then horizontal across full connector width to next round.
 */
-.match-wrapper--even .connector::before { display: none; }
-.match-wrapper--odd .connector::after { display: none; }
-
-/* top half of connector (from top match center to right) */
-.connector::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 12px;
-  border-top: 2px solid #c8dfff;
-  border-right: 2px solid #c8dfff;
-  bottom: 50%;
-}
-
-/* bottom half (from bottom match center to right) */
-.connector::after {
+.match-wrapper--even .connector::after {
   content: '';
   position: absolute;
   top: 50%;
-  right: 0;
-  width: 12px;
-  border-bottom: 2px solid #c8dfff;
-  border-right: 2px solid #c8dfff;
+  left: 0;
+  width: 100%;
   bottom: 0;
+  border-left: 2px solid #c8dfff;
+  border-bottom: 2px solid #c8dfff;
+  box-sizing: border-box;
 }
 
-/* Horizontal line from right edge of match card */
-.match-wrapper:not(:last-child):not(.no-connector) .match-card::after {
+/*
+  Odd (bottom of pair): reverse-L — horizontal from left at junction (y=0%)
+  across full connector width, then vertical up to card center (y=50%).
+*/
+.match-wrapper--odd .connector::before {
   content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  bottom: 50%;
+  border-left: 2px solid #c8dfff;
+  border-top: 2px solid #c8dfff;
+  box-sizing: border-box;
 }
 
 /* ===== Champion column ===== */

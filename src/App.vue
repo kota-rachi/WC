@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { onMounted, watch } from 'vue'
-import { RouterView, useRouter } from 'vue-router'
+import { RouterView, useRouter, useRoute } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import CookieBanner from './components/CookieBanner.vue'
 import { initAnalytics, trackPageView } from './composables/useAnalytics'
 
 const router = useRouter()
+const route = useRoute()
 
 onMounted(() => {
   // Cookie同意済みの場合はGA4をすぐに初期化
@@ -24,7 +25,7 @@ watch(
 
 <template>
   <AppHeader />
-  <RouterView />
+  <RouterView :key="route.fullPath" />
   <AppFooter />
   <CookieBanner />
 </template>

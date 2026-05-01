@@ -169,4 +169,17 @@ const route = useRoute()
 .nav-link:hover .nav-icon {
   transform: rotate(-8deg) scale(1.1);
 }
+
+@media (max-width: 540px) {
+  .header-inner {
+    padding: 0 12px;
+  }
+  .nav-link {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+  .logo-text {
+    font-size: 0.9rem;
+  }
+}
 </style>

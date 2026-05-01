@@ -6,7 +6,7 @@ import { useSeo, buildBreadcrumbSchema, SITE_URL } from '../composables/useSeo'
 useSeo({
   title: 'このサイトについて',
   description:
-    'W杯2026 観戦ガイドは、FIFA ワールドカップ 2026 の全試合日程・グループ順位表・予想スタメン作成を日本語で提供する無料の観戦支援サービスです。',
+    'W杯2026 全試合日程/放送局予定は、FIFA ワールドカップ 2026 の試合日程・放送局・ネット配信情報を日本語で提供する無料サービスです。',
   jsonLd: buildBreadcrumbSchema([
     { name: 'ホーム', url: SITE_URL },
     { name: 'このサイトについて', url: `${SITE_URL}/about` },

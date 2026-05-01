@@ -18,9 +18,10 @@ import { AFFILIATE_BANNERS } from '../data/affiliateBanners'
 import { useSeo, buildWebSiteSchema, buildSportsEventSchema } from '../composables/useSeo'
 
 useSeo({
-  title: 'W杯2026 日本語観戦ガイド | 試合日程・スタメン予想・トーナメント',
+  title: 'W杯2026 全試合日程・放送局予定 | テレビ・ネット配信で観るならここ',
+  noSuffix: true,
   description:
-    'FIFA ワールドカップ 2026 の試合日程・グループステージ・48チーム情報を日本語で提供。予想スタメン作成・トーナメント表・お気に入り機能搭載。',
+    'FIFA ワールドカップ 2026 の全試合日程と放送局・ネット配信情報を日本語でまとめて確認。どの試合をどこで見られるか一目でわかる。グループ順位・予想スタメン・トーナメント表も搭載。',
   jsonLd: [buildWebSiteSchema(), buildSportsEventSchema()],
 })
 
@@ -1476,5 +1477,58 @@ function teamsByConfederation(confId: string) {
   font-size: 0.58rem;
   color: rgba(0, 0, 0, 0.38);
   letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .page-hero {
+    padding: 48px 16px 40px;
+    min-height: 240px;
+  }
+  .section {
+    padding: 36px 14px;
+  }
+  .section-aff {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .section-heading {
+    font-size: 1.1rem;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tab-bar {
+    gap: 4px;
+  }
+  .tab-btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+  .match-teams {
+    gap: 6px;
+  }
+  .team-name {
+    font-size: 0.8rem;
+  }
+  .team-flag-img {
+    width: 18px;
+    height: 13px;
+  }
+  .countries-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 6px;
+  }
+  .country-flag-img {
+    width: 40px;
+    height: 27px;
+  }
+  .country-name {
+    font-size: 0.62rem;
+  }
+  .conf-name {
+    font-size: 0.875rem;
+  }
+  .date-header {
+    font-size: 0.82rem;
+  }
 }
 </style>

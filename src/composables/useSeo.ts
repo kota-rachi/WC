@@ -1,21 +1,23 @@
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
 export const SITE_URL = 'https://wc2026-guide.jp'
-export const SITE_NAME = 'W杯2026 観戦ガイド'
+export const SITE_NAME = 'W杯2026 全試合日程/放送局予定'
 export const SITE_DEFAULT_DESCRIPTION =
-  'FIFA ワールドカップ 2026 の試合日程・グループステージ・出場48チーム情報を日本語で提供。予想スタメン作成ツール・トーナメント表も搭載。'
+  'FIFA ワールドカップ 2026 の全試合日程と放送局・ネット配信情報を日本語で提供。テレビ・ネット配信でどの試合をどこで見られるか一目でわかる。'
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.jpg`
 export const TWITTER_HANDLE = '@wc2026guide'
 
 interface SeoOptions {
-  title?: string
-  description?: string
-  ogImage?: string
+  title?: MaybeRefOrGetter<string>
+  /** true のとき title をそのまま使い、"| サイト名" suffix を付与しない */
+  noSuffix?: boolean
+  description?: MaybeRefOrGetter<string>
+  ogImage?: MaybeRefOrGetter<string>
   ogType?: 'website' | 'article'
   noindex?: boolean
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+  jsonLd?: MaybeRefOrGetter<Record<string, unknown> | Record<string, unknown>[]>
 }
 
 export function useSeo(options: SeoOptions = {}) {
@@ -23,16 +25,19 @@ export function useSeo(options: SeoOptions = {}) {
 
   const canonical = computed(() => `${SITE_URL}${route.path}`)
 
-  const title = computed(() =>
-    options.title ? `${options.title} | ${SITE_NAME}` : `${SITE_NAME} | W杯2026 試合日程・スタメン予想`,
-  )
-  const description = computed(() => options.description ?? SITE_DEFAULT_DESCRIPTION)
-  const ogImage = computed(() => options.ogImage ?? SITE_OG_IMAGE)
+  const title = computed(() => {
+    const t = toValue(options.title)
+    if (!t) return `${SITE_NAME} | FIFA ワールドカップ 2026`
+    return options.noSuffix ? t : `${t} | ${SITE_NAME}`
+  })
+  const description = computed(() => toValue(options.description) ?? SITE_DEFAULT_DESCRIPTION)
+  const ogImage = computed(() => toValue(options.ogImage) ?? SITE_OG_IMAGE)
   const ogType = options.ogType ?? 'website'
 
   const jsonLdScripts = computed(() => {
-    if (!options.jsonLd) return []
-    const schemas = Array.isArray(options.jsonLd) ? options.jsonLd : [options.jsonLd]
+    const jsonLd = toValue(options.jsonLd)
+    if (!jsonLd) return []
+    const schemas = Array.isArray(jsonLd) ? jsonLd : [jsonLd]
     return schemas.map((schema) => ({
       type: 'application/ld+json' as const,
       innerHTML: JSON.stringify(schema) as string,
