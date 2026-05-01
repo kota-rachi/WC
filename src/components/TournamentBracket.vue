@@ -369,6 +369,17 @@ onBeforeUnmount(() => {
 .bracket-wrapper {
   width: 100%;
   user-select: none;
+  /*
+    Bracket layout is based on fixed "slot" heights so that match centers
+    line up across rounds (R32 -> Final). Keeping the card height constant
+    avoids subtle drift on mobile where native <select> can change heights.
+  */
+  --match-card-width: 200px;
+  --kickoff-row-height: 32px;
+  --team-row-height: 48px;
+  --match-card-height: calc(var(--kickoff-row-height) + (var(--team-row-height) * 2));
+  --slot-gap: 28px;
+  --slot-base: calc(var(--match-card-height) + var(--slot-gap));
 }
 
 .bracket-hint {
@@ -388,9 +399,7 @@ onBeforeUnmount(() => {
   overflow-y: hidden;
   cursor: grab;
   padding-bottom: 16px;
-  /* タッチデバイスで横スクロールを有効にする */
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
   scrollbar-width: thin;
   scrollbar-color: rgba(127,191,255,0.4) transparent;
 }
@@ -445,21 +454,21 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
-/*
-  Slot heights double each round so every match is vertically centered
-  between its two source matches.
-  Base slot H = 88px (card ~73px + 7.5px padding each side)
-  R0: H, R1: 2H, R2: 4H, R3: 8H, R4: 16H
-*/
-.match-wrapper--r0 { height: 88px; }
-.match-wrapper--r1 { height: 176px; }
-.match-wrapper--r2 { height: 352px; }
-.match-wrapper--r3 { height: 704px; }
-.match-wrapper--r4 { height: 1408px; }
+/* Slot heights double each round so every match is vertically centered. */
+.match-wrapper--r0 { height: var(--slot-base); }
+.match-wrapper--r1 { height: calc(var(--slot-base) * 2); }
+.match-wrapper--r2 { height: calc(var(--slot-base) * 4); }
+.match-wrapper--r3 { height: calc(var(--slot-base) * 8); }
+.match-wrapper--r4 { height: calc(var(--slot-base) * 16); }
 
 /* ===== Match card ===== */
 .match-card {
-  width: 200px;
+  width: var(--match-card-width);
+  height: var(--match-card-height);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  align-self: center;
   background: #fff;
   border: 1.5px solid #e8e8e8;
   border-radius: 10px;
@@ -480,6 +489,11 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid rgba(127, 191, 255, 0.18);
   padding: 6px 8px;
   text-align: center;
+  height: var(--kickoff-row-height);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ===== Team rows ===== */
@@ -488,7 +502,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding: 6px 8px;
-  min-height: 36px;
+  min-height: var(--team-row-height);
+  height: var(--team-row-height);
+  box-sizing: border-box;
   cursor: pointer;
   transition: background 0.15s;
   gap: 6px;
@@ -553,6 +569,9 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  height: 100%;
+  padding: 0;
+  line-height: 1.2;
 }
 
 /* ===== Score input ===== */
@@ -588,12 +607,9 @@ onBeforeUnmount(() => {
 .connector {
   flex-shrink: 0;
   position: relative;
+  width: 24px;
+  align-self: stretch;
 }
-
-.connector--r0 { width: 24px; height: 88px; }
-.connector--r1 { width: 24px; height: 176px; }
-.connector--r2 { width: 24px; height: 352px; }
-.connector--r3 { width: 24px; height: 704px; }
 
 /*
   Even (top of pair): L-shape — vertical from card center (y=50%) down to
@@ -637,7 +653,7 @@ onBeforeUnmount(() => {
 
 /* Vertically centers the champion card with the same height as the match columns */
 .champion-content {
-  height: 1408px;
+  height: calc(var(--slot-base) * 16);
   display: flex;
   align-items: center;
   justify-content: center;
