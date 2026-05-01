@@ -18,10 +18,10 @@ import { AFFILIATE_BANNERS } from '../data/affiliateBanners'
 import { useSeo, buildWebSiteSchema, buildSportsEventSchema } from '../composables/useSeo'
 
 useSeo({
-  title: 'W杯2026 全試合日程・放送局予定 | テレビ・ネット配信で観るならここ',
+  title: 'サッカー日本代表 W杯2026試合日程・放送局・予想スタメンまとめ',
   noSuffix: true,
   description:
-    'FIFA ワールドカップ 2026 の全試合日程と放送局・ネット配信情報を日本語でまとめて確認。どの試合をどこで見られるか一目でわかる。グループ順位・予想スタメン・トーナメント表も搭載。',
+    'サッカー日本代表のワールドカップ2026試合日程を一覧でチェック。地上波/BS/配信など放送局情報、対戦カード、予想スタメンまでまとめて確認できます。',
   jsonLd: [buildWebSiteSchema(), buildSportsEventSchema()],
 })
 
